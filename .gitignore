@@ -24,6 +24,9 @@ www/
 /eldemy-laravel/public/storage/
 /eldemy-laravel/storage/*.key
 
+# Graph knowledge base (dibangun ulang otomatis, tidak perlu di-commit)
+graphify-out/
+
 # Editor & OS
 .DS_Store
 Thumbs.db
