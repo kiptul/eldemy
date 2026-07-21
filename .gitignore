@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pem
+google-services.json
+
+# Build output
+dist/
+build/
+www/
+/eldemy-ionic/android/app/build/
+/eldemy-ionic/android/build/
+/eldemy-ionic/android/.gradle/
+/eldemy-laravel/public/build/
+/eldemy-laravel/public/hot/
+/eldemy-laravel/public/storage/
+/eldemy-laravel/storage/*.key
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+*.swp
+.idea/

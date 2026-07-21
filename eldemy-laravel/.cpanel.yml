@@ -1,0 +1,18 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/eltg1461/public_html/eldemy
+    # Hosting ini tidak menyediakan rsync. cp -a menjaga permission dan symlink.
+    - /bin/mkdir -p $DEPLOYPATH/app $DEPLOYPATH/bootstrap $DEPLOYPATH/config $DEPLOYPATH/database $DEPLOYPATH/lang $DEPLOYPATH/public $DEPLOYPATH/resources $DEPLOYPATH/routes
+    - /bin/cp -a app/.       $DEPLOYPATH/app/
+    - /bin/cp -a bootstrap/. $DEPLOYPATH/bootstrap/
+    - /bin/cp -a config/.    $DEPLOYPATH/config/
+    - /bin/cp -a database/.  $DEPLOYPATH/database/
+    - /bin/cp -a lang/.      $DEPLOYPATH/lang/
+    - /bin/cp -a public/.    $DEPLOYPATH/public/
+    - /bin/cp -a resources/. $DEPLOYPATH/resources/
+    - /bin/cp -a routes/.    $DEPLOYPATH/routes/
+    - /bin/cp -f artisan composer.json composer.lock package.json vite.config.js $DEPLOYPATH/
+    - /bin/mkdir -p $DEPLOYPATH/storage/app/public/thumbnails
+    - /bin/bash -lc "cd $DEPLOYPATH && php artisan storage:link" || true
+    - /bin/bash -lc "cd $DEPLOYPATH && php artisan optimize:clear" || true

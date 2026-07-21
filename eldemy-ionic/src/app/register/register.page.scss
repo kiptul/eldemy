@@ -1,0 +1,243 @@
+ion-content.register-content {
+  --background: transparent;
+}
+
+.background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("/assets/images/backgrounds/Eldemy-welcome-bg.jpeg") no-repeat center center / cover;
+  z-index: -1;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.bottom-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(35, 35, 35, 0.7) 0%,
+    rgba(18, 18, 18, 0.88) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top-left-radius: 36px;
+  border-top-right-radius: 36px;
+  padding: 24px 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: slideUpOverlay 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpOverlay {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Form ---- */
+.form-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon-svg {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffffff;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.input-icon-right-svg {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffffff;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.glass-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 14px 48px 14px 48px;
+  font-size: 0.95rem;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: #e0e0e0;
+    font-weight: 600;
+  }
+
+  &:focus {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+.error-banner {
+  background: rgba(229, 57, 53, 0.18);
+  border: 1px solid rgba(229, 57, 53, 0.45);
+  color: #ff8a80;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.btn-register {
+  width: 100%;
+  background: linear-gradient(135deg, #F06292, #c92f6b);
+  box-shadow: 0 6px 18px rgba(240, 98, 146, 0.4);
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  border-radius: 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  margin-top: 2px;
+  transition:
+    background 0.3s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.98);
+    background: linear-gradient(135deg, #d95681, #b02a5f);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+  }
+}
+
+/* ---- Divider ---- */
+.divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 16px 0 14px;
+  gap: 10px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.divider-text {
+  font-family: "Inter", sans-serif;
+  font-size: 0.65rem;
+  color: #888888;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* ---- Social Buttons ---- */
+.social-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-social {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 28px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  border: none;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  span {
+    font-weight: 600;
+  }
+}
+
+.btn-google {
+  background: #ffffff;
+  color: #333333;
+}
+
+.btn-apple {
+  background: #ffffff;
+  color: #000000;
+}
+
+.social-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---- Bottom Link ---- */
+.bottom-link {
+  margin-top: 16px;
+  font-size: 0.78rem;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding-bottom: 6px;
+}
+
+.muted-text {
+  color: #888888;
+  margin-right: 5px;
+}
+
+.link-text {
+  color: #F06292;
+  font-weight: 800;
+  cursor: pointer;
+}

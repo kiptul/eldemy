@@ -1,0 +1,345 @@
+ion-content.jelajah-page {
+  --background: #fdf8f0;
+  font-family: "Inter", sans-serif;
+}
+
+.page-body {
+  padding: 0 18px;
+}
+
+// ===== Heading =====
+.page-heading {
+  padding: 18px 2px 14px;
+  h1 {
+    font-family: "Outfit", sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    color: #2b2b3a;
+    margin: 0;
+  }
+  p {
+    color: #999;
+    font-size: 13.5px;
+    margin: 4px 0 0;
+  }
+}
+
+// ===== AI Tutor promo =====
+.ai-tutor-promo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  margin: 0 0 14px;
+  border: 0;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #f06292, #c92f6b);
+  box-shadow: 0 5px 14px rgba(201, 47, 107, .24);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  text-align: left;
+
+  &:active { transform: scale(.985); }
+
+  .promo-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .2);
+    ion-icon { font-size: 21px; }
+  }
+
+  .promo-copy {
+    min-width: 0;
+    flex: 1;
+    display: grid;
+    gap: 2px;
+    strong { font-family: "Outfit", sans-serif; font-size: 15px; font-weight: 800; }
+    span { font-size: 11.5px; opacity: .94; }
+  }
+
+  .promo-arrow { flex: 0 0 auto; font-size: 19px; }
+}
+
+// ===== Search =====
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+  margin-bottom: 14px;
+
+  ion-icon {
+    font-size: 18px;
+    color: #F06292;
+    flex-shrink: 0;
+  }
+
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    color: #2b2b3a;
+
+    &::placeholder { color: #bbb; }
+  }
+
+  .clear-btn {
+    color: #ccc;
+    cursor: pointer;
+  }
+}
+
+// ===== Filter chips =====
+.level-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex-shrink: 0;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1.5px solid #f0e8d8;
+    background: #fff;
+    color: #8a8a96;
+    transition: all .15s ease;
+
+    &.active {
+      background: linear-gradient(135deg, #F06292, #c92f6b);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(240, 98, 146, .35);
+    }
+  }
+}
+
+.category-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+
+  .pill {
+    flex-shrink: 0;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 14px;
+    border: none;
+    background: #fce4ec;
+    color: #c92f6b;
+
+    &.active {
+      background: #c92f6b;
+      color: #fff;
+    }
+  }
+}
+
+// ===== Course cards =====
+.course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.course-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+  cursor: pointer;
+  transition: transform .12s ease;
+
+  &:active { transform: scale(.98); }
+
+  .card-thumb {
+    position: relative;
+    height: 150px;
+    background: #fce4ec;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .level-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(43, 43, 58, .72);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    .price-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-family: "Outfit", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F06292, #c92f6b);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(201, 47, 107, .4);
+
+      &.free {
+        background: linear-gradient(135deg, #4DB6AC, #2e8b83);
+        box-shadow: 0 3px 10px rgba(77, 182, 172, .4);
+      }
+    }
+  }
+
+  .card-body {
+    padding: 13px 15px 15px;
+
+    .category {
+      font-size: 11px;
+      color: #F06292;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    .title {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #2b2b3a;
+      margin: 4px 0 2px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .instructor {
+      font-size: 12.5px;
+      color: #999;
+      margin: 0 0 10px;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 14px;
+
+      .meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        color: #8a8a96;
+        font-weight: 500;
+
+        ion-icon {
+          font-size: 14px;
+          color: #4DB6AC;
+        }
+      }
+    }
+  }
+}
+
+// ===== Skeleton =====
+.course-card.skeleton {
+  pointer-events: none;
+
+  .card-thumb { height: 150px; }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .line {
+      height: 12px;
+      border-radius: 6px;
+    }
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f2ede1 25%, #faf6ec 50%, #f2ede1 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ===== Empty / error =====
+.empty-state {
+  background: #fff;
+  border-radius: 18px;
+  padding: 34px 22px;
+  margin-top: 10px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+
+  .empty-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 12px;
+    border-radius: 20px;
+    background: #fce4ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ion-icon { font-size: 30px; color: #F06292; }
+
+    &.error {
+      background: #fff3e0;
+      ion-icon { color: #FFB74D; }
+    }
+  }
+
+  h3 {
+    font-family: "Outfit", sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    color: #2b2b3a;
+    margin: 0 0 6px;
+  }
+
+  p {
+    color: #999;
+    font-size: 13.5px;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
