@@ -164,7 +164,6 @@ export class KursusDetailPage implements OnInit, ViewWillEnter {
             this.totalProgress = res.percentage || 0;
             // Ensure IDs are numbers for proper comparison with includes()
             this.completedMaterialIds = (res.completed_materials || []).map((id: any) => Number(id));
-            console.log('[CourseDetail] completedMaterialIds:', this.completedMaterialIds);
             this.buildCurriculumLogic();
             this.cdr.detectChanges();
           }

@@ -35,8 +35,8 @@ import { documentTextOutline } from "ionicons/icons";
           <h2>Tugas</h2>
           <div class="nilai-card" *ngFor="let t of tugas">
             <div class="info"><h3>{{ t.judul }}</h3><p>{{ t.mapel }}</p></div>
-            <div class="skor" *ngIf="t.nilai != null" [class.bagus]="t.nilai >= 70">{{ t.nilai }}</div>
-            <div class="status" *ngIf="t.nilai == null">{{ t.status }}</div>
+            <div class="skor" *ngIf="t.nilai !== null" [class.bagus]="t.nilai >= 70">{{ t.nilai }}</div>
+            <div class="status" *ngIf="t.nilai === null">{{ t.status }}</div>
           </div>
         </div>
       </div>

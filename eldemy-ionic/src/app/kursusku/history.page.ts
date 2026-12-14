@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, NgZone, inject } from '@angular/core';
+import { Component, ChangeDetectorRef, NgZone, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { Router } from '@angular/router';
@@ -16,7 +16,7 @@ import { Share } from '@capacitor/share';
   templateUrl: './history.page.html',
   styleUrls: ['./history.page.scss'],
 })
-export class KursuskuPage {
+export class KursuskuPage implements OnInit {
   private apiService = inject(ApiService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
@@ -91,14 +91,13 @@ export class KursuskuPage {
   }
 
   goToCourseDetail(courseId: number) {
-    console.log('goToCourseDetail called with courseId:', courseId);
     if (!courseId) {
       console.warn('goToCourseDetail: courseId is null or undefined!');
       this.showToast('ID kursus tidak valid.');
       return;
     }
     this.router.navigate(['/tabs/kursus', courseId]).then(
-      success => console.log('Navigation success:', success),
+      () => {},
       err => console.error('Navigation error:', err)
     );
   }
@@ -108,7 +107,6 @@ export class KursuskuPage {
       event.stopPropagation();
       event.preventDefault();
     }
-    console.log('openCertificate called with item:', item);
     if (!item?.course?.id) {
       console.warn('openCertificate: item.course.id is null or undefined!');
       this.showToast('ID kursus sertifikat tidak valid.');
@@ -119,7 +117,6 @@ export class KursuskuPage {
 
     this.apiService.getCertificate(item.course.id).subscribe({
       next: async (res: any) => {
-        console.log('getCertificate response:', res);
         this.zone.run(() => {
           if (res.success && res.data) {
             this.certificateData = res.data;

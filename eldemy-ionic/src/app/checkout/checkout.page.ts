@@ -113,7 +113,6 @@ export class CheckoutPage implements OnInit, OnDestroy {
 
   async openPaymentPage(paymentUrl: string) {
     try {
-      console.log('Membuka payment url via Capacitor Browser:', paymentUrl);
       await Browser.open({ url: paymentUrl });
 
       // Listener: ketika browser ditutup, cek status pembayaran

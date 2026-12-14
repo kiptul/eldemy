@@ -1,38 +1,39 @@
 <ion-content [fullscreen]="true" class="splash-content">
   <div class="splash-wrapper">
-    <!-- Dot Grid Pattern Overlay -->
-    <div class="dot-grid-pattern"></div>
+    <!-- Background ikonik Eldemy (ilustrasi belajar bareng) -->
+    <div class="bg-illustration"></div>
+    <!-- Veil pink lembut supaya elemen 3D tetap kontras tanpa menutup ilustrasi -->
+    <div class="bg-veil"></div>
 
-    <!-- Animated Mesh Glow Spheres -->
-    <div class="glow-orb orb-pink"></div>
-    <div class="glow-orb orb-teal"></div>
-    <div class="glow-orb orb-gold"></div>
+    <!-- Aset 3D: bola-bola mengambang (specular highlight = kesan bola sungguhan) -->
+    <div class="sphere sphere-a"></div>
+    <div class="sphere sphere-b"></div>
+    <div class="sphere sphere-c"></div>
 
     <div class="splash-container">
-      <!-- Top Decorative Brand Tag -->
+      <!-- Badge brand -->
       <div class="top-tag-wrapper">
         <span class="top-tag"><span class="pulse-dot"></span> ELDEMY</span>
       </div>
 
-      <!-- Main Glassmorphic Card -->
-      <div class="main-card-wrapper">
+      <!-- Scene 3D: kartu glass logo melayang + cincin orbit -->
+      <div class="scene">
+        <div class="orbit-ring ring-a"></div>
+        <div class="orbit-ring ring-b"></div>
         <div class="glass-card">
-          <!-- Subtly styled inner border -->
-          <div class="glass-card-inner">
-            <img src="assets/images/Logo/logo apk.png" alt="Eldemy Logo" class="splash-logo" />
-          </div>
+          <div class="card-shine"></div>
+          <img src="assets/images/Logo/logo apk.png" alt="Logo Eldemy" class="splash-logo" />
         </div>
-        <!-- Premium Multi-Color Aura behind the card -->
-        <div class="card-glow-aurora"></div>
+        <div class="card-ground-shadow"></div>
       </div>
 
-      <!-- Brand Typography & Subtext -->
+      <!-- Brand: judul extruded 3D pink -->
       <div class="brand-section">
         <h1 class="brand-title">ELDEMY</h1>
         <p class="brand-description">Belajar Tanpa Batas, Kapan Saja</p>
       </div>
 
-      <!-- Interactive Linear Progress Bar -->
+      <!-- Progress -->
       <div class="loader-section">
         <div class="progress-bar-container">
           <div class="progress-bar-fill"></div>
@@ -40,11 +41,10 @@
         <span class="loading-status">Menyiapkan ruang kelas...</span>
       </div>
 
-      <!-- Footer Specs -->
+      <!-- Footer -->
       <div class="footer-specs">
         <span>Kursus Online &amp; Kelas Digital</span>
       </div>
     </div>
   </div>
 </ion-content>
-

@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
 import { IonicModule, NavController } from "@ionic/angular";
@@ -21,7 +21,11 @@ export class HomePage implements OnInit {
   isUmum = false;
   private sudahDimuat = false;
 
-  constructor(private api: ApiService, private navCtrl: NavController, private router: Router) {
+  private api = inject(ApiService);
+  private navCtrl = inject(NavController);
+  private router = inject(Router);
+
+  constructor() {
     addIcons({ book, documentText, helpCircle });
   }
 

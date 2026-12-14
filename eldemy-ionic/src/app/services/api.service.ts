@@ -1,8 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, BehaviorSubject } from 'rxjs';
+import { Observable, BehaviorSubject, from } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
+import { Capacitor, CapacitorHttp } from '@capacitor/core';
 
 export type AiTutorCharacterId = 'nara' | 'raka';
 
@@ -82,9 +83,24 @@ export class ApiService {
     if (tokens.accessToken) payload.access_token = tokens.accessToken;
     if (tokens.idToken) payload.id_token = tokens.idToken;
 
-    return this.http.post(`${this.apiUrl}/auth/google`, payload, {
-      headers: new HttpHeaders({ 'Accept': 'application/json', 'Content-Type': 'application/json' })
-    });
+    const url = `${this.apiUrl}/auth/google`;
+    const headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
+
+    // Di perangkat native request ini ditembakkan tepat setelah WebView kembali
+    // dari activity Google, dan XHR yang sedang jalan bisa ikut dibatalkan
+    // (gejalanya: "status 0"). CapacitorHttp berjalan di luar WebView sehingga
+    // tidak terpengaruh. Hanya endpoint ini yang dialihkan -- upload FormData
+    // dan unduhan blob tetap lewat HttpClient.
+    if (Capacitor.isNativePlatform()) {
+      return from(
+        CapacitorHttp.post({ url, headers, data: payload }).then((res) => {
+          if (res.status >= 200 && res.status < 300) return res.data;
+          throw { status: res.status, error: res.data };
+        })
+      );
+    }
+
+    return this.http.post(url, payload, { headers: new HttpHeaders(headers) });
   }
 
   getUserProfile(): Observable<any> {

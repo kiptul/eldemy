@@ -106,7 +106,7 @@
           <h3 class="title">{{ course.title }}</h3>
           <p class="instructor" *ngIf="course.instructor?.name">{{ course.instructor.name }}</p>
           <div class="meta-row">
-            <span class="meta" *ngIf="course.materials_count != null">
+            <span class="meta" *ngIf="course.materials_count !== null">
               <ion-icon name="book-outline"></ion-icon>
               {{ course.materials_count }} materi
             </span>

@@ -20,7 +20,7 @@
   <div *ngIf="!isLoading && !showResult && quiz">
     <div class="kuis-head">
       <h1>{{ quiz.title }}</h1>
-      <p>{{ quiz.total_questions }} soal &middot; nilai minimal {{ quiz.min_score }}<span *ngIf="quiz.best_score != null"> &middot; terbaik {{ quiz.best_score }}</span></p>
+      <p>{{ quiz.total_questions }} soal &middot; nilai minimal {{ quiz.min_score }}<span *ngIf="quiz.best_score !== null"> &middot; terbaik {{ quiz.best_score }}</span></p>
     </div>
 
     <div class="soal" *ngFor="let q of quiz.questions; let qi = index">

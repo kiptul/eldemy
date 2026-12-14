@@ -27,10 +27,10 @@
     <!-- SUDAH DIKUMPUL -->
     <div class="submitted" *ngIf="!formMode">
       <div class="status-row">
-        <span class="badge" [class.terlambat]="pengumpulan.status === 'Terlambat'" [class.dinilai]="pengumpulan.nilai != null">
-          {{ pengumpulan.nilai != null ? "Dinilai" : pengumpulan.status }}
+        <span class="badge" [class.terlambat]="pengumpulan.status === 'Terlambat'" [class.dinilai]="pengumpulan.nilai !== null">
+          {{ pengumpulan.nilai !== null ? "Dinilai" : pengumpulan.status }}
         </span>
-        <span class="nilai" *ngIf="pengumpulan.nilai != null">Nilai: {{ pengumpulan.nilai }}</span>
+        <span class="nilai" *ngIf="pengumpulan.nilai !== null">Nilai: {{ pengumpulan.nilai }}</span>
       </div>
       <div class="feedback" *ngIf="pengumpulan.feedback"><strong>Feedback guru:</strong> {{ pengumpulan.feedback }}</div>
 

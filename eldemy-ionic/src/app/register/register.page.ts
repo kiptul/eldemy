@@ -94,7 +94,9 @@ export class RegisterPage {
         },
       });
     } catch (error: any) {
-      this.errorMsg = 'Pendaftaran Google gagal. Coba lagi.';
+      const detail = error?.message || error?.errorMessage || (typeof error === 'string' ? error : JSON.stringify(error));
+      this.errorMsg = `Pendaftaran Google gagal: ${detail}`;
+      console.error('[GoogleLogin] native error', error);
     }
   }
 

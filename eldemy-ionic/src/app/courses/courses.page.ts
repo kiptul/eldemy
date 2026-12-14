@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { IonicModule } from "@ionic/angular";
 import { Router } from "@angular/router";
@@ -14,10 +14,12 @@ import { bookOutline, personOutline, chevronForwardOutline } from "ionicons/icon
   styleUrls: ["./courses.page.scss"],
 })
 export class CoursesPage implements OnInit {
+  private apiService = inject(ApiService);
+  private router = inject(Router);
   kelas = "";
   mapelList: any[] = [];
   isLoading = true;
-  constructor(private apiService: ApiService, private router: Router) {
+  constructor() {
     addIcons({ bookOutline, personOutline, chevronForwardOutline });
   }
   ngOnInit() { this.loadMapel(); }
